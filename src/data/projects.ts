@@ -91,45 +91,47 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "hillel-connect",
-    title: "HillelConnect",
+    slug: "hillel-hub",
+    title: "Hillel Hub",
     tagline: {
-      en: "Full-stack community platform, TypeScript end to end",
-      he: "פלטפורמה קהילתית פול-סטאק, TypeScript מקצה לקצה",
+      en: "Full-stack community platform for students",
+      he: "פלטפורמה קהילתית פול-סטאק לסטודנטים",
     },
     description: {
-      en: "A multilingual community platform built as a TypeScript monorepo — React client, Express API and a shared types package that keeps both sides honest. Authentication goes through Google OAuth with JWT sessions, the data layer runs on Prisma, and every request body is validated with Zod before it reaches the database.",
-      he: "פלטפורמה קהילתית רב-לשונית שנבנתה כ-monorepo ב-TypeScript — לקוח React, שרת Express וחבילת טיפוסים משותפת ששומרת על שני הצדדים מסונכרנים. האימות דרך Google OAuth עם סשני JWT, שכבת הנתונים על Prisma, וכל גוף בקשה עובר ולידציה ב-Zod לפני שהוא מגיע למסד.",
+      en: "A Hebrew-first community platform where students find events and resources. A React single-page client talks to an Express API over MySQL, with Google sign-in and JWT sessions kept in cookies. It ships as one deployable unit — in production the same Express process serves both the API and the built client, so there's a single service to host and a single origin to secure.",
+      he: "פלטפורמה קהילתית בעברית שבה סטודנטים מוצאים אירועים ומשאבים. לקוח React בעמוד יחיד מדבר עם שרת Express מעל MySQL, עם התחברות Google וסשני JWT בעוגיות. נפרס כיחידה אחת — בפרודקשן אותו תהליך Express מגיש גם את ה-API וגם את הלקוח הבנוי, כך שיש שירות אחד לארח ומקור אחד לאבטח.",
     },
     highlights: [
       {
-        en: "Shared types package means a schema change breaks the build, not production",
-        he: "חבילת טיפוסים משותפת — שינוי סכמה שובר את הבילד, לא את הפרודקשן",
+        en: "One deployable unit: Express serves the API and the built client from a single origin",
+        he: "יחידת פריסה אחת: Express מגיש את ה-API ואת הלקוח הבנוי מאותו מקור",
       },
       {
-        en: "Zod validation and rate limiting on the API surface",
-        he: "ולידציית Zod והגבלת קצב על שכבת ה-API",
+        en: "Google OAuth verified server-side, with JWT sessions in HTTP-only cookies",
+        he: "Google OAuth מאומת בצד השרת, עם סשני JWT בעוגיות HTTP-only",
       },
       {
-        en: "i18next throughout, so the whole UI switches language at runtime",
-        he: "i18next לאורך כל האפליקציה — כל הממשק מחליף שפה בזמן ריצה",
+        en: "Health endpoint reports both service and database status for monitoring",
+        he: "נקודת קצה לבדיקת תקינות שמדווחת על מצב השירות והמסד לצורכי ניטור",
       },
     ],
     tech: [
-      "TypeScript",
       "React 19",
       "Express",
-      "Prisma",
-      "Zod",
-      "TanStack Query",
-      "i18next",
-      "Tailwind CSS",
+      "MySQL",
+      "Google OAuth",
+      "JWT",
+      "Vite",
+      "Railway",
     ],
     category: "web",
     year: "2026",
     featured: true,
-    status: "wip",
-    links: { github: `${GH}/HilelConnect` },
+    status: "live",
+    links: {
+      live: "https://hilelconnect-production.up.railway.app",
+      github: `${GH}/HilelConnect`,
+    },
   },
   {
     slug: "quizquest",
@@ -276,52 +278,6 @@ export const projects: Project[] = [
     links: { github: `${GH}/hasbaraBot` },
   },
   {
-    slug: "aquasense",
-    title: "AquaSense",
-    tagline: {
-      en: "ESP-based water monitoring with an MQTT dashboard",
-      he: "ניטור מים מבוסס ESP עם דשבורד MQTT",
-    },
-    description: {
-      en: "An IoT system where an ESP microcontroller samples water sensors and publishes readings over MQTT. A web client subscribes through a WebSocket bridge and renders the stream live, so the hardware and the dashboard stay decoupled — the board doesn't know or care who is listening.",
-      he: "מערכת IoT שבה מיקרו-בקר ESP דוגם חיישני מים ומפרסם קריאות ב-MQTT. לקוח ווב נרשם דרך גשר WebSocket ומציג את הזרם בזמן אמת, כך שהחומרה והדשבורד נשארים מנותקים — הבקר לא יודע ולא אכפת לו מי מאזין.",
-    },
-    highlights: [
-      {
-        en: "Pub/sub architecture — adding a second consumer needs no firmware change",
-        he: "ארכיטקטורת pub/sub — הוספת צרכן שני לא דורשת שינוי בקושחה",
-      },
-    ],
-    tech: ["ESP32", "C++", "MQTT", "WebSocket", "React"],
-    category: "embedded",
-    year: "2026",
-    status: "archived",
-    links: {},
-  },
-  {
-    slug: "escape-room-iot",
-    title: "IoT Escape Room",
-    tagline: {
-      en: "Physical puzzle room driven by two microcontrollers",
-      he: "חדר בריחה פיזי המונע בשני מיקרו-בקרים",
-    },
-    description: {
-      en: "A physical escape-room build split across two Arduino controllers: one owns the puzzles and their sensors, the other owns the lock. They coordinate over the network, so solving the puzzle sequence on one board is what physically releases the lock on the other.",
-      he: "בניית חדר בריחה פיזי המחולקת לשני בקרי Arduino: אחד אחראי על החידות והחיישנים שלהן, השני אחראי על המנעול. הם מתואמים דרך הרשת, כך שפתרון רצף החידות בבקר אחד הוא מה שמשחרר פיזית את המנעול בשני.",
-    },
-    highlights: [
-      {
-        en: "Two-controller split keeps the lock logic isolated from puzzle state",
-        he: "פיצול לשני בקרים מבודד את לוגיקת המנעול ממצב החידות",
-      },
-    ],
-    tech: ["Arduino", "C++", "Sensors", "Networking"],
-    category: "embedded",
-    year: "2026",
-    status: "archived",
-    links: { github: `${GH}/IOT_Task_EscapeRoom` },
-  },
-  {
     slug: "kdam-magshimim-lib",
     title: "kMagshimimLib",
     tagline: {
@@ -337,32 +293,5 @@ export const projects: Project[] = [
     year: "2026",
     status: "wip",
     links: { github: `${GH}/kdam_magshimim_lib` },
-  },
-  {
-    slug: "dream-game",
-    title: "DreamGame",
-    tagline: {
-      en: "2D action-RPG built in Unity",
-      he: "משחק תפקידים אקשן דו-ממדי ב-Unity",
-    },
-    description: {
-      en: "A 2D action-RPG with a hand-rolled state machine driving player and enemy behaviour, a stat and modifier system, ScriptableObject-based content authoring, and a save system built on a common interface.",
-      he: "משחק תפקידים אקשן דו-ממדי עם מכונת מצבים שנכתבה מאפס המניעה התנהגות שחקן ואויבים, מערכת סטטים ומודיפיירים, יצירת תוכן מבוססת ScriptableObject ומערכת שמירה מעל ממשק משותף.",
-    },
-    highlights: [
-      {
-        en: "Custom state machine instead of an off-the-shelf asset — full control over transitions",
-        he: "מכונת מצבים בהתאמה אישית במקום אסט מוכן — שליטה מלאה במעברים",
-      },
-      {
-        en: "Data-driven content: new items, enemies and skills are assets, not code changes",
-        he: "תוכן מונחה נתונים: פריטים, אויבים ויכולות חדשים הם אסטים ולא שינויי קוד",
-      },
-    ],
-    tech: ["C#", "Unity", "Game Design"],
-    category: "games",
-    year: "2026",
-    status: "wip",
-    links: {},
   },
 ];

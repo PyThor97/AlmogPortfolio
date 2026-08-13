@@ -26,6 +26,7 @@ const en = {
   about: {
     eyebrow: "About",
     title: "A bit about me",
+    availability: "Full-time software development roles",
   },
   skills: {
     eyebrow: "Toolbox",
@@ -102,6 +103,7 @@ const he: typeof en = {
   about: {
     eyebrow: "אודות",
     title: "קצת עליי",
+    availability: "משרות פיתוח תוכנה במשרה מלאה",
   },
   skills: {
     eyebrow: "ארגז הכלים",

@@ -73,15 +73,19 @@ export const profile = {
     he: "ישראל",
   } satisfies Localized,
 
-  email: "pythor97il@gmail.com",
+  email: "almogluzon@gmail.com",
 
   /** Set to null to hide the "Download CV" button. Put the PDF in /public. */
   resumeUrl: "/almog-cv.pdf" as string | null,
 
   socials: [
     { label: "GitHub", href: "https://github.com/PyThor97", icon: "github" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/", icon: "linkedin" },
-    { label: "Email", href: "mailto:pythor97il@gmail.com", icon: "mail" },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/almog-luzon/",
+      icon: "linkedin",
+    },
+    { label: "Email", href: "mailto:almogluzon@gmail.com", icon: "mail" },
   ] satisfies SocialLink[],
 
   /** Quick numbers in the hero. Keep it to 3 — more reads as filler. */

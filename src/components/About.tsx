@@ -48,7 +48,7 @@ export default function About({ locale, t }: { locale: Locale; t: Dictionary }) 
                   <SparkIcon className="mt-0.5 text-[1.15rem] text-accent" />
                   <div>
                     <p className="font-semibold">{t.hero.available}</p>
-                    <p className="text-fg-subtle">{profile.stats[1].label[locale]}</p>
+                    <p className="text-fg-subtle">{t.about.availability}</p>
                   </div>
                 </li>
               </ul>
