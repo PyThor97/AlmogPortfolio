@@ -68,16 +68,16 @@ export const projects: Project[] = [
     },
     highlights: [
       {
+        en: "In active acquisition discussions with Magshimim for organisation-wide use",
+        he: "נמצא בדיונים פעילים עם מגשימים לרכישה ולשימוש ארגוני רחב",
+      },
+      {
         en: "Four permission tiers enforced server-side, not just hidden in the UI",
         he: "ארבע רמות הרשאה שנאכפות בצד השרת, לא רק מוסתרות בממשק",
       },
       {
-        en: "Google Sheets as the database — no DB to host, and staff can read the data directly",
-        he: "Google Sheets כמסד נתונים — אין מה לתחזק, והצוות קורא את הנתונים ישירות",
-      },
-      {
-        en: "Hebrew-first interface with full RTL support",
-        he: "ממשק בעברית עם תמיכה מלאה ב-RTL",
+        en: "Attendance and progress tracking, plus automated email reminders on a schedule",
+        he: "מעקב נוכחות והתקדמות, ותזכורות מייל אוטומטיות לפי לוח זמנים",
       },
     ],
     tech: ["Next.js", "TypeScript", "NextAuth", "Google Sheets API", "Tailwind CSS"],
@@ -169,7 +169,7 @@ export const projects: Project[] = [
       "Vite",
     ],
     category: "web",
-    year: "2026",
+    year: "2025",
     featured: true,
     status: "live",
     links: { github: `${GH}/QuizQuest` },
