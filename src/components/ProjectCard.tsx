@@ -29,8 +29,12 @@ export default function ProjectCard({
   const links = project.links ?? {};
   const hasLinks = Boolean(links.github || links.live || links.docs);
 
+  // Clicking anywhere on the card follows its main destination: the live site
+  // if there is one, otherwise the docs, otherwise the repo.
+  const primaryHref = links.live ?? links.docs ?? links.github;
+
   return (
-    <article className="surface-card group relative flex h-full flex-col overflow-hidden rounded-3xl transition duration-300 hover:-translate-y-1.5 hover:border-accent/40 hover:shadow-2xl hover:shadow-accent/10">
+    <article className="surface-card group relative flex h-full flex-col overflow-hidden rounded-3xl transition duration-300 hover:-translate-y-1.5 hover:border-accent/40 hover:shadow-2xl hover:shadow-accent/10 has-[a:focus-visible]:border-accent/60">
       {/* Cover */}
       <div className="relative aspect-[16/9] overflow-hidden">
         {project.image ? (
@@ -57,6 +61,15 @@ export default function ProjectCard({
               </span>
             </div>
           </div>
+        )}
+
+        {primaryHref && (
+          <span
+            aria-hidden
+            className="absolute end-3 top-3 grid size-8 place-items-center rounded-full bg-black/45 text-white opacity-0 backdrop-blur transition duration-300 group-hover:opacity-100"
+          >
+            <ExternalIcon className="text-[0.95rem]" />
+          </span>
         )}
 
         <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-black/55 to-transparent p-3">
@@ -116,7 +129,8 @@ export default function ProjectCard({
         </ul>
 
         {hasLinks && (
-          <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-line pt-5">
+          // z-20 keeps these above the full-card overlay link below.
+          <div className="relative z-20 mt-6 flex flex-wrap items-center gap-4 border-t border-line pt-5">
             {links.live && (
               <a
                 href={links.live}
@@ -153,6 +167,18 @@ export default function ProjectCard({
           </div>
         )}
       </div>
+
+      {/* Stretched link: covers the whole card without nesting anchors, so the
+          buttons above (z-20) stay independently clickable. */}
+      {primaryHref && (
+        <a
+          href={primaryHref}
+          target="_blank"
+          rel="noreferrer noopener"
+          aria-label={`${project.title} — ${project.tagline[locale]}`}
+          className="absolute inset-0 z-10 rounded-3xl focus:outline-none"
+        />
+      )}
     </article>
   );
 }

@@ -79,7 +79,7 @@ export const profile = {
   resumeUrl: "/almog-cv.pdf" as string | null,
 
   socials: [
-    { label: "GitHub", href: "https://github.com/", icon: "github" },
+    { label: "GitHub", href: "https://github.com/PyThor97", icon: "github" },
     { label: "LinkedIn", href: "https://www.linkedin.com/", icon: "linkedin" },
     { label: "Email", href: "mailto:pythor97il@gmail.com", icon: "mail" },
   ] satisfies SocialLink[],
