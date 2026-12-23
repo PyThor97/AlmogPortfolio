@@ -137,12 +137,12 @@ export const projects: Project[] = [
     slug: "quizquest",
     title: "QuizQuest",
     tagline: {
-      en: "Real-time, location-based quiz game",
-      he: "משחק חידון בזמן אמת מבוסס מיקום",
+      en: "Hebrew quiz game with live classroom play",
+      he: "משחק חידונים בעברית עם משחק כיתתי בזמן אמת",
     },
     description: {
-      en: "A quiz game where questions are tied to places on a map and players compete live. Socket.IO keeps every client in sync as answers come in, an Express API backed by MySQL handles sessions and scoring, and image uploads go through Cloudinary so the database stays lean.",
-      he: "משחק חידון שבו שאלות קשורות למקומות על מפה ושחקנים מתחרים בזמן אמת. Socket.IO מסנכרן את כל הלקוחות תוך כדי שהתשובות נכנסות, שרת Express מעל MySQL מנהל סשנים וניקוד, והעלאות תמונות עוברות דרך Cloudinary כדי לשמור על מסד נתונים רזה.",
+      en: "Play a solo quiz without an account, or join a teacher-hosted game using a room code. Teachers can create quizzes and use progress reports to identify topics that need review. Socket.IO synchronizes live games, while an Express API and MySQL handle sessions and scoring.",
+      he: "אפשר לשחק לבד בלי חשבון, או להצטרף למשחק כיתתי באמצעות קוד חדר. מורים יכולים ליצור חידונים ולזהות בדוחות ההתקדמות נושאים שכדאי לחזור עליהם. Socket.IO מסנכרן את המשחקים בזמן אמת, ושרת Express עם MySQL מנהל סשנים וניקוד.",
     },
     highlights: [
       {
@@ -150,8 +150,8 @@ export const projects: Project[] = [
         he: "לולאת משחק על WebSocket — ניקוד ומצב מתפשטים לכל השחקנים מיידית",
       },
       {
-        en: "Interactive Leaflet map as the primary game surface",
-        he: "מפת Leaflet אינטראקטיבית כמשטח המשחק המרכזי",
+        en: "Live classroom rooms with QR-code joining and score recovery after reconnecting",
+        he: "הצטרפות למשחק כיתתי באמצעות QR ושחזור הניקוד לאחר ניתוק",
       },
       {
         en: "Hashed credentials, JWT sessions, and a versioned SQL schema with seed data",
@@ -172,7 +172,10 @@ export const projects: Project[] = [
     year: "2025",
     featured: true,
     status: "live",
-    links: { github: `${GH}/QuizQuest` },
+    links: {
+      live: "https://quizquest-game.up.railway.app/solo/start",
+      github: `${GH}/QuizQuest`,
+    },
   },
   {
     slug: "pythor-scripts",
